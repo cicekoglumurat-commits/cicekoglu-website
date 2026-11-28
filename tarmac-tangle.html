@@ -36,8 +36,6 @@
 
     .scene { margin-top: 3rem; border-radius: 28px; overflow: hidden; background: #e8f1e4; box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
     .scene svg { display: block; width: 100%; height: auto; }
-    .plane-fly { animation: hold 14s linear infinite; transform-origin: 700px 110px; }
-    @keyframes hold { to { transform: rotate(360deg); } }
 
     h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -1px; line-height: 1.1; }
     .sec-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.6rem; }
@@ -79,7 +77,6 @@
       .steps, .features { grid-template-columns: 1fr; }
       .status { padding: 2rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .plane-fly { animation: none; } }
   </style>
 </head>
 <body>
@@ -102,78 +99,136 @@
       </div>
 
       <div class="scene" aria-label="Illustration of a top-down airport with colored planes and passengers">
-        <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" id="ttScene">
           <defs>
-            <symbol id="plane" viewBox="-30 -30 60 60">
-              <rect x="-5" y="-26" width="10" height="52" rx="5" />
-              <path d="M0 -6 L28 8 L28 13 L0 6 L-28 13 L-28 8 Z" />
-              <path d="M0 16 L11 24 L11 27 L0 24 L-11 27 L-11 24 Z" />
-            </symbol>
+            <g id="plane">
+              <path d="M6 0 L-8 -27 L-13 -27 L-6 0 L-13 27 L-8 27 Z" />
+              <path d="M-18 0 L-25 -11 L-28 -11 L-26 0 L-28 11 L-25 11 Z" />
+              <rect x="-27" y="-5" width="53" height="10" rx="5" />
+              <ellipse cx="18" cy="0" rx="4" ry="2.6" fill="#ffffff" opacity="0.75" />
+            </g>
+            <g id="cloud">
+              <ellipse cx="0" cy="0" rx="60" ry="22" /><ellipse cx="40" cy="-16" rx="40" ry="22" /><ellipse cx="-30" cy="-12" rx="30" ry="18" />
+            </g>
           </defs>
 
           <!-- grass -->
           <rect width="1000" height="520" fill="#e3eedd" />
-          <!-- holding loop -->
-          <ellipse cx="700" cy="110" rx="190" ry="70" fill="none" stroke="#9fb39a" stroke-width="2" stroke-dasharray="8 10" />
+          <g fill="#d8e7d0">
+            <ellipse cx="180" cy="420" rx="120" ry="40" /><ellipse cx="880" cy="200" rx="110" ry="36" /><ellipse cx="420" cy="170" rx="90" ry="28" />
+          </g>
+
+          <!-- holding route -->
+          <ellipse cx="700" cy="110" rx="190" ry="70" fill="none" stroke="#9fb39a" stroke-width="2" stroke-dasharray="8 10">
+            <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.6s" repeatCount="indefinite" />
+          </ellipse>
 
           <!-- runway -->
           <rect x="60" y="250" width="880" height="64" rx="6" fill="#4a4d55" />
-          <line x1="140" y1="282" x2="860" y2="282" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" />
+          <g fill="#ffffff">
+            <rect x="120" y="258" width="20" height="4" /><rect x="120" y="268" width="20" height="4" /><rect x="120" y="292" width="20" height="4" /><rect x="120" y="302" width="20" height="4" />
+            <rect x="860" y="258" width="20" height="4" /><rect x="860" y="268" width="20" height="4" /><rect x="860" y="292" width="20" height="4" /><rect x="860" y="302" width="20" height="4" />
+          </g>
+          <line x1="170" y1="282" x2="830" y2="282" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" />
           <text x="98" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(-90 98 282)" text-anchor="middle">21</text>
           <text x="902" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(90 902 282)" text-anchor="middle">03</text>
 
           <!-- taxiways -->
-          <g stroke="#7b7f88" stroke-width="22" stroke-linecap="round" fill="none">
-            <path d="M260 314 V372 H760 V314" />
-            <path d="M330 372 V410" /><path d="M500 372 V410" /><path d="M670 372 V410" />
+          <g stroke="#7b7f88" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M140 314 V372 H760 V314" />
+            <path d="M330 372 V406" /><path d="M500 372 V406" /><path d="M670 372 V406" />
           </g>
-          <g stroke="#ffd60a" stroke-width="2" fill="none">
-            <path d="M260 314 V372 H760 V314" />
-            <path d="M330 372 V410" /><path d="M500 372 V410" /><path d="M670 372 V410" />
+          <g stroke="#ffd60a" stroke-width="2" fill="none" stroke-linejoin="round">
+            <path d="M140 314 V372 H760 V314" />
+            <path d="M330 372 V406" /><path d="M500 372 V406" /><path d="M670 372 V406" />
           </g>
 
           <!-- terminal -->
           <rect x="230" y="410" width="540" height="70" rx="14" fill="#cfe3f5" stroke="#9cc3e6" stroke-width="2" />
           <rect x="250" y="426" width="500" height="10" rx="5" fill="#ffffff" opacity="0.7" />
 
-          <!-- gates with passenger dots -->
-          <g>
-            <g fill="#ff453a">
-              <circle cx="310" cy="460" r="6"/><circle cx="325" cy="460" r="6"/><circle cx="340" cy="460" r="6"/>
-              <circle cx="317" cy="447" r="6"/><circle cx="332" cy="447" r="6"/>
-            </g>
-            <text x="365" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">10</text>
-            <g fill="#0a84ff">
-              <circle cx="480" cy="460" r="6"/><circle cx="495" cy="460" r="6"/><circle cx="510" cy="460" r="6"/>
-              <circle cx="487" cy="447" r="6"/><circle cx="502" cy="447" r="6"/>
-            </g>
-            <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">15</text>
-            <g fill="#ffcc00">
-              <circle cx="650" cy="460" r="6"/><circle cx="665" cy="460" r="6"/><circle cx="680" cy="460" r="6"/>
-              <circle cx="657" cy="447" r="6"/><circle cx="672" cy="447" r="6"/>
-            </g>
-            <text x="705" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">5</text>
+          <!-- gates with passengers -->
+          <g fill="#ff453a">
+            <circle cx="310" cy="460" r="6"/><circle cx="325" cy="460" r="6"/><circle cx="340" cy="460" r="6"/><circle cx="317" cy="447" r="6"/><circle cx="332" cy="447" r="6"/>
           </g>
+          <text x="365" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">10</text>
+
+          <g fill="#0a84ff">
+            <circle cx="480" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+0.2s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="495" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+0.6s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="510" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.0s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="487" cy="447" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.4s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="502" cy="447" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.8s" dur="0.3s" fill="freeze" /></circle>
+          </g>
+          <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">15<set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+2.0s" dur="0.3s" fill="freeze" /></text>
+          <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#34c759" opacity="0">✓<set attributeName="opacity" to="0" begin="m1.begin" /><animate attributeName="opacity" to="1" begin="m1.end+2.2s" dur="0.3s" fill="freeze" /></text>
+
+          <g fill="#ffcc00">
+            <circle cx="650" cy="460" r="6"/><circle cx="665" cy="460" r="6"/><circle cx="680" cy="460" r="6"/><circle cx="657" cy="447" r="6"/><circle cx="672" cy="447" r="6"/>
+          </g>
+          <text x="705" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">5</text>
 
           <!-- control tower -->
           <rect x="850" y="380" width="26" height="90" rx="4" fill="#bcc2cc" />
           <rect x="836" y="362" width="54" height="26" rx="8" fill="#5a6270" />
           <rect x="842" y="368" width="42" height="10" rx="4" fill="#9fe0ff" />
+          <circle cx="863" cy="358" r="3" fill="#ff453a"><animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite" /></circle>
 
-          <!-- planes on ground -->
-          <use href="#plane" x="300" y="390" width="56" height="56" fill="#ff453a" transform="rotate(180 328 418)" />
-          <use href="#plane" x="560" y="254" width="56" height="56" fill="#0a84ff" transform="rotate(90 588 282)" />
-          <!-- arrow at junction -->
-          <path d="M488 348 L512 348 L512 340 L528 356 L512 372 L512 364 L488 364 Z" fill="#0a84ff" opacity="0.9" transform="translate(-30 -40)" />
+          <!-- red plane parked at gate -->
+          <g transform="translate(330 394) rotate(90)">
+            <use href="#plane" fill="#000" opacity="0.15" transform="translate(3 -4)" />
+            <use href="#plane" fill="#ff453a" />
+          </g>
+
+          <!-- blue plane: land → taxi → board → pushback → taxi → take off -->
+          <g>
+            <animateMotion id="m1" begin="0s; m4.end+0.8s" dur="8s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.12 0.6 0.35 1"
+              path="M1120 282 L790 282 Q760 282 760 312 L760 352 Q760 372 740 372 L520 372 Q500 372 500 392 L500 394" />
+            <animateMotion id="m2" begin="m1.end+2.6s" dur="2.2s" fill="freeze" rotate="auto-reverse" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1"
+              path="M500 394 L500 392 Q500 372 520 372" />
+            <animateMotion id="m3" begin="m2.end+0.5s" dur="5s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.3 0 0.7 1"
+              path="M520 372 L160 372 Q140 372 140 352 L140 312 Q140 282 170 282" />
+            <animateMotion id="m4" begin="m3.end+0.8s" dur="3.6s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.55 0 0.95 0.6"
+              path="M170 282 L1180 282" />
+            <use href="#plane" fill="#000" opacity="0.16">
+              <animateTransform attributeName="transform" type="translate" begin="m1.begin" dur="8s" values="-18 -22;-3 -4;-3 -4" keyTimes="0;0.12;1" fill="freeze" />
+              <animateTransform attributeName="transform" type="translate" begin="m4.begin" dur="3.6s" values="3 4;3 4;20 26" keyTimes="0;0.55;1" fill="freeze" />
+            </use>
+            <g>
+              <animateTransform attributeName="transform" type="scale" begin="m1.begin" dur="8s" values="1.45;1;1" keyTimes="0;0.12;1" fill="freeze" />
+              <animateTransform attributeName="transform" type="scale" begin="m4.begin" dur="3.6s" values="1;1;1.5" keyTimes="0;0.55;1" fill="freeze" />
+              <use href="#plane" fill="#0a84ff" />
+            </g>
+          </g>
 
           <!-- planes in holding -->
-          <g class="plane-fly">
-            <use href="#plane" x="485" y="85" width="50" height="50" fill="#ffcc00" />
-            <use href="#plane" x="865" y="85" width="50" height="50" fill="#bf5af2" transform="rotate(180 890 110)" />
+          <g>
+            <animateMotion dur="20s" repeatCount="indefinite" rotate="auto" path="M526 130 A190 70 0 1 1 906 130 A190 70 0 1 1 526 130" />
+            <use href="#plane" fill="#000" opacity="0.12" transform="scale(0.85)" />
           </g>
-          <!-- clouds -->
-          <g fill="#ffffff" opacity="0.85">
-            <ellipse cx="160" cy="90" rx="60" ry="22" /><ellipse cx="200" cy="74" rx="40" ry="22" /><ellipse cx="130" cy="78" rx="30" ry="18" />
+          <g>
+            <animateMotion dur="20s" repeatCount="indefinite" rotate="auto" path="M510 110 A190 70 0 1 1 890 110 A190 70 0 1 1 510 110" />
+            <use href="#plane" fill="#ffcc00" transform="scale(0.85)" />
+          </g>
+          <g>
+            <animateMotion dur="20s" begin="-10s" repeatCount="indefinite" rotate="auto" path="M526 130 A190 70 0 1 1 906 130 A190 70 0 1 1 526 130" />
+            <use href="#plane" fill="#000" opacity="0.12" transform="scale(0.85)" />
+          </g>
+          <g>
+            <animateMotion dur="20s" begin="-10s" repeatCount="indefinite" rotate="auto" path="M510 110 A190 70 0 1 1 890 110 A190 70 0 1 1 510 110" />
+            <use href="#plane" fill="#bf5af2" transform="scale(0.85)" />
+          </g>
+
+          <!-- drifting clouds -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" from="-160 0" to="1160 0" dur="70s" begin="-48s" repeatCount="indefinite" />
+            <use href="#cloud" fill="#000" opacity="0.06" x="18" y="118" />
+            <use href="#cloud" fill="#ffffff" opacity="0.9" x="0" y="90" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" from="-160 0" to="1160 0" dur="90s" begin="-20s" repeatCount="indefinite" />
+            <use href="#cloud" fill="#000" opacity="0.05" x="18" y="228" transform="scale(0.7)" />
+            <use href="#cloud" fill="#ffffff" opacity="0.8" x="0" y="200" transform="scale(0.7)" />
           </g>
         </svg>
       </div>
@@ -261,5 +316,10 @@
     <a href="index.html#projects">← Back to all projects</a>
   </footer>
 
+  <script>
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var sc = document.getElementById('ttScene'); if (sc && sc.pauseAnimations) sc.pauseAnimations();
+    }
+  </script>
 </body>
 </html>
