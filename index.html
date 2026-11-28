@@ -198,6 +198,9 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .sc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.10); }
+    .sc-link { text-decoration: none; cursor: pointer; }
+    .sc-more { font-size: 0.78rem; font-weight: 500; color: #007aff; margin-top: 0.7rem; }
+    .sc-link:hover .sc-more { text-decoration: underline; }
 
     /* Dark hero card */
     .sc-card.dark {
@@ -508,12 +511,13 @@
         <!-- Single row: all 5 cards -->
         <div class="showcase-row row-main">
 
-          <!-- Card 1 — Mobile Game Studio -->
-          <div class="sc-card light">
+          <!-- Card 1 — Mobile Game Studio (links to Tarmac Tangle) -->
+          <a href="tarmac-tangle.html" class="sc-card light sc-link" aria-label="Mobile Game Studio — see Tarmac Tangle">
             <div class="sc-text">
               <p class="sc-tag">Mobile Gaming</p>
               <h3>Mobile Game Studio</h3>
               <p class="sc-desc">Captivating mobile games combining compelling gameplay with thoughtful design. Built for players who demand quality.</p>
+              <p class="sc-more">Now building: Tarmac Tangle →</p>
               <div class="sc-status">
                 <span class="dot dot-yellow"></span>
                 In Development
@@ -526,7 +530,7 @@
               <span class="fdeco ei" style="bottom:14%;left:15%;animation-delay:1.2s;">🔴</span>
               <span class="fdeco ei" style="bottom:12%;right:14%;animation-delay:0.4s;">⚡</span>
             </div>
-          </div>
+          </a>
 
           <!-- Light card — Vocabulary -->
           <div class="sc-card light">

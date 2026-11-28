@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarmac Tangle — Cicekoglu</title>
+  <meta name="description" content="Tarmac Tangle — a colorful air-traffic-control puzzle game by Cicekoglu Mobile Game Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff; --black: #111111; --gray: #767676; --light: #f5f5f7; --border: #d2d2d7;
+      --red: #ff453a; --blue: #0a84ff; --yellow: #ffcc00; --green: #34c759; --purple: #bf5af2;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--white); color: var(--black); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; height: 52px; background: rgba(255,255,255,0.88); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+    .logo { font-size: 1rem; font-weight: 600; color: var(--black); text-decoration: none; letter-spacing: -0.2px; }
+    .back { color: var(--gray); text-decoration: none; font-size: 0.82rem; transition: color 0.15s; }
+    .back:hover { color: var(--black); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 6%; }
+    section { padding: 90px 0 70px; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .hero { padding-top: 130px; text-align: center; }
+    .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 700; letter-spacing: -2.5px; line-height: 1.02; }
+    .hero h1 span { background: linear-gradient(90deg, var(--red), var(--yellow) 35%, var(--blue) 70%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.sub { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300; color: var(--gray); max-width: 600px; margin: 1.2rem auto 0; }
+    .badges { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
+    .badge { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--black); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    .scene { margin-top: 3rem; border-radius: 28px; overflow: hidden; background: #e8f1e4; box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .plane-fly { animation: hold 14s linear infinite; transform-origin: 700px 110px; }
+    @keyframes hold { to { transform: rotate(360deg); } }
+
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -1px; line-height: 1.1; }
+    .sec-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.6rem; }
+    .sec-sub { color: var(--gray); font-weight: 300; max-width: 620px; margin-top: 0.8rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+    .step { background: var(--light); border-radius: 20px; padding: 2rem; }
+    .step .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem; }
+    .step h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: -0.3px; }
+    .step p { font-size: 0.9rem; color: var(--gray); font-weight: 300; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; margin-top: 2.5rem; }
+    .feat { background: var(--white); padding: 1.8rem; }
+    .feat .ic { font-size: 1.6rem; margin-bottom: 0.7rem; }
+    .feat h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .feat p { font-size: 0.86rem; color: var(--gray); font-weight: 300; }
+
+    .tour { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+    .stamps { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .stamp { border: 2px dashed currentColor; border-radius: 12px; padding: 0.6rem 1rem; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(var(--r, -3deg)); }
+    .stamp small { display: block; font-weight: 400; font-size: 0.65rem; letter-spacing: 0.05em; opacity: 0.8; }
+
+    .status { background: #1d1d1f; color: #fff; border-radius: 28px; padding: 3rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .status h2 { color: #fff; }
+    .status p { color: rgba(255,255,255,0.6); font-weight: 300; margin-top: 0.6rem; max-width: 520px; }
+    .platforms { display: flex; flex-direction: column; gap: 0.6rem; }
+    .plat { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; padding: 0.7rem 1.2rem; border-radius: 14px; background: rgba(255,255,255,0.08); }
+    .btn { display: inline-block; padding: 0.75rem 1.6rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; text-decoration: none; background: var(--black); color: #fff; margin-top: 2rem; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 2rem 6%; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--gray); }
+    footer a { color: var(--gray); text-decoration: none; }
+    footer a:hover { color: var(--black); }
+
+    @media (max-width: 860px) {
+      .steps, .features { grid-template-columns: 1fr 1fr; }
+      .tour { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .steps, .features { grid-template-columns: 1fr; }
+      .status { padding: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .plane-fly { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Cicekoglu</a>
+    <a href="index.html#projects" class="back">← All projects</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Mobile Game Studio · First title</p>
+      <h1><span>Tarmac Tangle</span></h1>
+      <p class="sub">A colorful air-traffic-control puzzle. Land the planes, steer them to the right gates, fill every seat — and get them back in the sky without a single runway collision.</p>
+      <div class="badges">
+        <span class="badge"><span class="dot" style="background:#ff9f0a"></span>In Development</span>
+        <span class="badge">🤖 Android first</span>
+        <span class="badge">🍎 iOS later</span>
+      </div>
+
+      <div class="scene" aria-label="Illustration of a top-down airport with colored planes and passengers">
+        <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <symbol id="plane" viewBox="-30 -30 60 60">
+              <rect x="-5" y="-26" width="10" height="52" rx="5" />
+              <path d="M0 -6 L28 8 L28 13 L0 6 L-28 13 L-28 8 Z" />
+              <path d="M0 16 L11 24 L11 27 L0 24 L-11 27 L-11 24 Z" />
+            </symbol>
+          </defs>
+
+          <!-- grass -->
+          <rect width="1000" height="520" fill="#e3eedd" />
+          <!-- holding loop -->
+          <ellipse cx="700" cy="110" rx="190" ry="70" fill="none" stroke="#9fb39a" stroke-width="2" stroke-dasharray="8 10" />
+
+          <!-- runway -->
+          <rect x="60" y="250" width="880" height="64" rx="6" fill="#4a4d55" />
+          <line x1="140" y1="282" x2="860" y2="282" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" />
+          <text x="98" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(-90 98 282)" text-anchor="middle">21</text>
+          <text x="902" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(90 902 282)" text-anchor="middle">03</text>
+
+          <!-- taxiways -->
+          <g stroke="#7b7f88" stroke-width="22" stroke-linecap="round" fill="none">
+            <path d="M260 314 V372 H760 V314" />
+            <path d="M330 372 V410" /><path d="M500 372 V410" /><path d="M670 372 V410" />
+          </g>
+          <g stroke="#ffd60a" stroke-width="2" fill="none">
+            <path d="M260 314 V372 H760 V314" />
+            <path d="M330 372 V410" /><path d="M500 372 V410" /><path d="M670 372 V410" />
+          </g>
+
+          <!-- terminal -->
+          <rect x="230" y="410" width="540" height="70" rx="14" fill="#cfe3f5" stroke="#9cc3e6" stroke-width="2" />
+          <rect x="250" y="426" width="500" height="10" rx="5" fill="#ffffff" opacity="0.7" />
+
+          <!-- gates with passenger dots -->
+          <g>
+            <g fill="#ff453a">
+              <circle cx="310" cy="460" r="6"/><circle cx="325" cy="460" r="6"/><circle cx="340" cy="460" r="6"/>
+              <circle cx="317" cy="447" r="6"/><circle cx="332" cy="447" r="6"/>
+            </g>
+            <text x="365" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">10</text>
+            <g fill="#0a84ff">
+              <circle cx="480" cy="460" r="6"/><circle cx="495" cy="460" r="6"/><circle cx="510" cy="460" r="6"/>
+              <circle cx="487" cy="447" r="6"/><circle cx="502" cy="447" r="6"/>
+            </g>
+            <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">15</text>
+            <g fill="#ffcc00">
+              <circle cx="650" cy="460" r="6"/><circle cx="665" cy="460" r="6"/><circle cx="680" cy="460" r="6"/>
+              <circle cx="657" cy="447" r="6"/><circle cx="672" cy="447" r="6"/>
+            </g>
+            <text x="705" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">5</text>
+          </g>
+
+          <!-- control tower -->
+          <rect x="850" y="380" width="26" height="90" rx="4" fill="#bcc2cc" />
+          <rect x="836" y="362" width="54" height="26" rx="8" fill="#5a6270" />
+          <rect x="842" y="368" width="42" height="10" rx="4" fill="#9fe0ff" />
+
+          <!-- planes on ground -->
+          <use href="#plane" x="300" y="390" width="56" height="56" fill="#ff453a" transform="rotate(180 328 418)" />
+          <use href="#plane" x="560" y="254" width="56" height="56" fill="#0a84ff" transform="rotate(90 588 282)" />
+          <!-- arrow at junction -->
+          <path d="M488 348 L512 348 L512 340 L528 356 L512 372 L512 364 L488 364 Z" fill="#0a84ff" opacity="0.9" transform="translate(-30 -40)" />
+
+          <!-- planes in holding -->
+          <g class="plane-fly">
+            <use href="#plane" x="485" y="85" width="50" height="50" fill="#ffcc00" />
+            <use href="#plane" x="865" y="85" width="50" height="50" fill="#bf5af2" transform="rotate(180 890 110)" />
+          </g>
+          <!-- clouds -->
+          <g fill="#ffffff" opacity="0.85">
+            <ellipse cx="160" cy="90" rx="60" ry="22" /><ellipse cx="200" cy="74" rx="40" ry="22" /><ellipse cx="130" cy="78" rx="30" ry="18" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT PLAYS -->
+  <section>
+    <div class="wrap">
+      <p class="sec-eyebrow">How it plays</p>
+      <h2>You are the control tower.</h2>
+      <p class="sec-sub">Colored planes arrive in waves and circle the airport. Same-colored passengers wait at the gates. Your job: match them up and keep the tarmac moving.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num" style="background:var(--red)">1</div>
+          <h3>Pick a plane, pick a runway</h3>
+          <p>Tap a plane in the holding pattern and choose the runway it should land on.</p>
+        </div>
+        <div class="step">
+          <div class="num" style="background:var(--blue)">2</div>
+          <h3>Steer it to the gate</h3>
+          <p>At every taxiway junction, the plane waits for your arrow. Guide it to the gate where its passengers are waiting.</p>
+        </div>
+        <div class="step">
+          <div class="num" style="background:var(--yellow);color:#111">3</div>
+          <h3>Board and take off</h3>
+          <p>Passengers board, the plane heads back to the runway head — and you clear it for takeoff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="wrap">
+      <p class="sec-eyebrow">Features</p>
+      <h2>Easy to learn. Tangled to master.</h2>
+      <div class="features">
+        <div class="feat"><div class="ic">✈️</div><h3>Three plane sizes</h3><p>Small, medium and large aircraft with 5, 10 or 15 seats. Bigger planes taxi slower.</p></div>
+        <div class="feat"><div class="ic">🛫</div><h3>Up to four runways</h3><p>Runways 21, 03, 10 and 28 — and every landing and takeoff has to be timed so nothing collides.</p></div>
+        <div class="feat"><div class="ic">🏢</div><h3>Five airport types</h3><p>Each layout comes in Easy, Medium and Hard versions, unlocking as you progress.</p></div>
+        <div class="feat"><div class="ic">❄️</div><h3>Weather & closures</h3><p>Sun, rain and snow. Snowy runways close temporarily, forcing you to reroute.</p></div>
+        <div class="feat"><div class="ic">⛽</div><h3>Critical fuel</h3><p>In harder levels, some planes are running low — land them in time or lose a life.</p></div>
+        <div class="feat"><div class="ic">🧩</div><h3>Hundreds of levels</h3><p>A long campaign that keeps adding new twists as the airports get busier.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD TOUR -->
+  <section>
+    <div class="wrap tour">
+      <div>
+        <p class="sec-eyebrow">World tour</p>
+        <h2>50 cities. One passport.</h2>
+        <p class="sec-sub">The journey starts in Istanbul and travels across 50 cities around the world. Every city brings its own levels, its own seasonal weather and its own character — and a new stamp in your passport.</p>
+      </div>
+      <div class="stamps">
+        <div class="stamp" style="color:var(--red);--r:-4deg">Istanbul<small>IST · Departure</small></div>
+        <div class="stamp" style="color:var(--blue);--r:3deg">City 2<small>Coming soon</small></div>
+        <div class="stamp" style="color:#b38f00;--r:-2deg">City 3<small>Coming soon</small></div>
+        <div class="stamp" style="color:var(--purple);--r:5deg">…<small>47 more</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section>
+    <div class="wrap">
+      <div class="status">
+        <div>
+          <h2>Now in development.</h2>
+          <p>Tarmac Tangle is being built with Flutter. The Android version comes first, iOS follows. Want to hear when it lands?</p>
+          <a href="index.html#contact" class="btn" style="background:#fff;color:#111">Get in touch</a>
+        </div>
+        <div class="platforms">
+          <div class="plat"><span class="dot" style="background:#ff9f0a"></span>Android — in development</div>
+          <div class="plat"><span class="dot" style="background:#767676"></span>iOS — planned</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Cicekoglu</p>
+    <a href="index.html#projects">← Back to all projects</a>
+  </footer>
+
+</body>
+</html>
