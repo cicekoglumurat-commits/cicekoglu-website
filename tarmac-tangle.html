@@ -68,6 +68,7 @@
     footer { display: flex; justify-content: space-between; align-items: center; padding: 2rem 6%; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--gray); }
     footer a { color: var(--gray); text-decoration: none; }
     footer a:hover { color: var(--black); }
+    .foot-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
     @media (max-width: 860px) {
       .steps, .features { grid-template-columns: 1fr 1fr; }
@@ -268,11 +269,11 @@
       <h2>Easy to learn. Tangled to master.</h2>
       <div class="features">
         <div class="feat"><div class="ic">✈️</div><h3>Three plane sizes</h3><p>Small, medium and large aircraft with 5, 10 or 15 seats. Bigger planes taxi slower.</p></div>
-        <div class="feat"><div class="ic">🛫</div><h3>Up to four runways</h3><p>Runways 21, 03, 10 and 28 — and every landing and takeoff has to be timed so nothing collides.</p></div>
-        <div class="feat"><div class="ic">🏢</div><h3>Five airport types</h3><p>Each layout comes in Easy, Medium and Hard versions, unlocking as you progress.</p></div>
+        <div class="feat"><div class="ic">🛫</div><h3>One or two runways, five airport types</h3><p>Every landing and takeoff has to be timed so nothing collides. Each airport layout comes in Easy, Medium and Hard versions, unlocking as you progress.</p></div>
+        <div class="feat"><div class="ic">👥</div><h3>Passenger waves</h3><p>Planes arrive in waves. Passengers board as long as there are seats — the rest wait for the next matching flight.</p></div>
         <div class="feat"><div class="ic">❄️</div><h3>Weather & closures</h3><p>Sun, rain and snow. Snowy runways close temporarily, forcing you to reroute.</p></div>
         <div class="feat"><div class="ic">⛽</div><h3>Critical fuel</h3><p>In harder levels, some planes are running low — land them in time or lose a life.</p></div>
-        <div class="feat"><div class="ic">🧩</div><h3>Hundreds of levels</h3><p>A long campaign that keeps adding new twists as the airports get busier.</p></div>
+        <div class="feat"><div class="ic">🧩</div><h3>500 levels</h3><p>A long campaign that keeps adding new twists as the airports get busier.</p></div>
       </div>
     </div>
   </section>
@@ -282,14 +283,16 @@
     <div class="wrap tour">
       <div>
         <p class="sec-eyebrow">World tour</p>
-        <h2>50 cities. One passport.</h2>
-        <p class="sec-sub">The journey starts in Istanbul and travels across 50 cities around the world. Every city brings its own levels, its own seasonal weather and its own character — and a new stamp in your passport.</p>
+        <h2>60 cities. One passport.</h2>
+        <p class="sec-sub">The journey starts in Istanbul and travels across 60 cities around the world — through Athens, Rome, Barcelona, Lisbon and beyond — before coming home to Istanbul for the finale. Every city brings its own levels, its own seasonal weather and its own character — and a new stamp in your passport.</p>
       </div>
       <div class="stamps">
         <div class="stamp" style="color:var(--red);--r:-4deg">Istanbul<small>IST · Departure</small></div>
-        <div class="stamp" style="color:var(--blue);--r:3deg">City 2<small>Coming soon</small></div>
-        <div class="stamp" style="color:#b38f00;--r:-2deg">City 3<small>Coming soon</small></div>
-        <div class="stamp" style="color:var(--purple);--r:5deg">…<small>47 more</small></div>
+        <div class="stamp" style="color:var(--blue);--r:3deg">Athens<small>ATH · City 2</small></div>
+        <div class="stamp" style="color:#b38f00;--r:-2deg">Rome<small>FCO · City 3</small></div>
+        <div class="stamp" style="color:var(--green);--r:4deg">Barcelona<small>BCN · City 4</small></div>
+        <div class="stamp" style="color:#ff9f0a;--r:-3deg">Lisbon<small>LIS · City 5</small></div>
+        <div class="stamp" style="color:var(--purple);--r:5deg">…and 55 more<small>Finale: Istanbul · Homecoming</small></div>
       </div>
     </div>
   </section>
@@ -300,12 +303,12 @@
       <div class="status">
         <div>
           <h2>Now in development.</h2>
-          <p>Tarmac Tangle is being built with Flutter. The Android version comes first, iOS follows. Want to hear when it lands?</p>
+          <p>The Android version comes first, iOS follows. Want to hear when it lands?</p>
           <a href="index.html#contact" class="btn" style="background:#fff;color:#111">Get in touch</a>
         </div>
         <div class="platforms">
-          <div class="plat"><span class="dot" style="background:#ff9f0a"></span>Android — in development</div>
-          <div class="plat"><span class="dot" style="background:#767676"></span>iOS — planned</div>
+          <div class="plat"><span class="dot" style="background:#ff9f0a"></span>Android — Coming soon to Google Play</div>
+          <div class="plat"><span class="dot" style="background:#767676"></span>iOS — Coming later</div>
         </div>
       </div>
     </div>
@@ -313,7 +316,10 @@
 
   <footer>
     <p>© 2026 Cicekoglu</p>
-    <a href="index.html#projects">← Back to all projects</a>
+    <div class="foot-links">
+      <a href="tarmac-tangle-privacy.html">Privacy Policy</a>
+      <a href="index.html#projects">← Back to all projects</a>
+    </div>
   </footer>
 
   <script>
