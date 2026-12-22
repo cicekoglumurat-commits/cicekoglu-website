@@ -511,13 +511,13 @@
         <!-- Single row: all 5 cards -->
         <div class="showcase-row row-main">
 
-          <!-- Card 1 — Mobile Game Studio (links to Tarmac Tangle) -->
-          <a href="tarmac-tangle.html" class="sc-card light sc-link" aria-label="Mobile Game Studio — see Tarmac Tangle">
+          <!-- Card 1 — Mububa Mobile Game Studio -->
+          <a href="mububa/index.html" class="sc-card light sc-link" aria-label="Mububa Mobile Game Studio — see our games">
             <div class="sc-text">
               <p class="sc-tag">Mobile Gaming</p>
-              <h3>Mobile Game Studio</h3>
+              <h3>Mububa Mobile Game Studio</h3>
               <p class="sc-desc">Captivating mobile games combining compelling gameplay with thoughtful design. Built for players who demand quality.</p>
-              <p class="sc-more">Now building: Tarmac Tangle →</p>
+              <p class="sc-more">Tarmac Tangle, Tripebble &amp; more →</p>
               <div class="sc-status">
                 <span class="dot dot-yellow"></span>
                 In Development
@@ -678,11 +678,11 @@
           </div>
         </div>
         <form class="contact-form" onsubmit="handleSubmit(event)">
-          <input type="text" placeholder="Name" required />
-          <input type="email" placeholder="Email" required />
-          <input type="text" placeholder="Subject" />
-          <textarea placeholder="Message"></textarea>
-          <button type="submit" class="btn btn-dark" style="border:none;cursor:pointer;text-align:center;">Send</button>
+          <input type="text" name="name" placeholder="Name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="subject" placeholder="Subject" />
+          <textarea name="message" placeholder="Message" required></textarea>
+          <button type="submit" class="btn btn-dark" style="border:none;cursor:pointer;text-align:center;">Write in email app</button>
         </form>
       </div>
     </div>
@@ -700,16 +700,13 @@
   </footer>
 
   <script>
+    // No server behind this form: it opens a ready-made message in the visitor's own email app.
     function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('button');
-      btn.textContent = 'Sent ✓';
-      btn.style.background = '#34c759';
-      setTimeout(() => {
-        btn.textContent = 'Send';
-        btn.style.background = '';
-        e.target.reset();
-      }, 3000);
+      const f = e.target.elements;
+      const subject = f.subject.value || 'Message from cicekoglu.com';
+      const body = f.message.value + '\n\n' + f.name.value + '\n' + f.email.value;
+      window.location.href = 'mailto:cicekoglumurat@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
   </script>
 

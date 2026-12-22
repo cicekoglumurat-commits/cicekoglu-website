@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarmac Tangle — Mububa Mobile Game Studio</title>
+  <meta name="description" content="Tarmac Tangle — a colorful air-traffic-control puzzle by Mububa.">
+  <link rel="stylesheet" href="../assets/mububa.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">Mububa <span class="studio">Mobile Game Studio</span></a>
+      <a class="nav-back" href="../index.html">← All games</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Mububa · First title</p>
+      <h1 class="tt-title">Tarmac Tangle</h1>
+      <p class="sub">A colorful air-traffic-control puzzle. Land the planes, steer them to the right gates, fill every seat — and get them back in the sky without a single runway collision.</p>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>In Development</span>
+        <span class="pill">🤖 Android first</span>
+        <span class="pill">🍎 iOS later</span>
+        <span class="pill">Ages 13+</span>
+      </div>
+      <div class="frame">
+        <svg role="img" aria-label="Animated top-down airport with colored planes and passengers" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" id="ttScene">
+          <defs>
+            <g id="plane">
+              <path d="M6 0 L-8 -27 L-13 -27 L-6 0 L-13 27 L-8 27 Z" />
+              <path d="M-18 0 L-25 -11 L-28 -11 L-26 0 L-28 11 L-25 11 Z" />
+              <rect x="-27" y="-5" width="53" height="10" rx="5" />
+              <ellipse cx="18" cy="0" rx="4" ry="2.6" fill="#ffffff" opacity="0.75" />
+            </g>
+            <g id="cloud">
+              <ellipse cx="0" cy="0" rx="60" ry="22" /><ellipse cx="40" cy="-16" rx="40" ry="22" /><ellipse cx="-30" cy="-12" rx="30" ry="18" />
+            </g>
+          </defs>
+
+          <!-- grass -->
+          <rect width="1000" height="520" fill="#e3eedd" />
+          <g fill="#d8e7d0">
+            <ellipse cx="180" cy="420" rx="120" ry="40" /><ellipse cx="880" cy="200" rx="110" ry="36" /><ellipse cx="420" cy="170" rx="90" ry="28" />
+          </g>
+
+          <!-- holding route -->
+          <ellipse cx="700" cy="110" rx="190" ry="70" fill="none" stroke="#9fb39a" stroke-width="2" stroke-dasharray="8 10">
+            <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.6s" repeatCount="indefinite" />
+          </ellipse>
+
+          <!-- runway -->
+          <rect x="60" y="250" width="880" height="64" rx="6" fill="#4a4d55" />
+          <g fill="#ffffff">
+            <rect x="120" y="258" width="20" height="4" /><rect x="120" y="268" width="20" height="4" /><rect x="120" y="292" width="20" height="4" /><rect x="120" y="302" width="20" height="4" />
+            <rect x="860" y="258" width="20" height="4" /><rect x="860" y="268" width="20" height="4" /><rect x="860" y="292" width="20" height="4" /><rect x="860" y="302" width="20" height="4" />
+          </g>
+          <line x1="170" y1="282" x2="830" y2="282" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" />
+          <text x="98" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(-90 98 282)" text-anchor="middle">21</text>
+          <text x="902" y="291" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#fff" transform="rotate(90 902 282)" text-anchor="middle">03</text>
+
+          <!-- taxiways -->
+          <g stroke="#7b7f88" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M140 314 V372 H760 V314" />
+            <path d="M330 372 V406" /><path d="M500 372 V406" /><path d="M670 372 V406" />
+          </g>
+          <g stroke="#ffd60a" stroke-width="2" fill="none" stroke-linejoin="round">
+            <path d="M140 314 V372 H760 V314" />
+            <path d="M330 372 V406" /><path d="M500 372 V406" /><path d="M670 372 V406" />
+          </g>
+
+          <!-- terminal -->
+          <rect x="230" y="410" width="540" height="70" rx="14" fill="#cfe3f5" stroke="#9cc3e6" stroke-width="2" />
+          <rect x="250" y="426" width="500" height="10" rx="5" fill="#ffffff" opacity="0.7" />
+
+          <!-- gates with passengers -->
+          <g fill="#ff453a">
+            <circle cx="310" cy="460" r="6"/><circle cx="325" cy="460" r="6"/><circle cx="340" cy="460" r="6"/><circle cx="317" cy="447" r="6"/><circle cx="332" cy="447" r="6"/>
+          </g>
+          <text x="365" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">10</text>
+
+          <g fill="#0a84ff">
+            <circle cx="480" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+0.2s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="495" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+0.6s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="510" cy="460" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.0s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="487" cy="447" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.4s" dur="0.3s" fill="freeze" /></circle>
+            <circle cx="502" cy="447" r="6"><set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+1.8s" dur="0.3s" fill="freeze" /></circle>
+          </g>
+          <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">15<set attributeName="opacity" to="1" begin="m1.begin" /><animate attributeName="opacity" to="0" begin="m1.end+2.0s" dur="0.3s" fill="freeze" /></text>
+          <text x="535" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#34c759" opacity="0">✓<set attributeName="opacity" to="0" begin="m1.begin" /><animate attributeName="opacity" to="1" begin="m1.end+2.2s" dur="0.3s" fill="freeze" /></text>
+
+          <g fill="#ffcc00">
+            <circle cx="650" cy="460" r="6"/><circle cx="665" cy="460" r="6"/><circle cx="680" cy="460" r="6"/><circle cx="657" cy="447" r="6"/><circle cx="672" cy="447" r="6"/>
+          </g>
+          <text x="705" y="465" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#333">5</text>
+
+          <!-- control tower -->
+          <rect x="850" y="380" width="26" height="90" rx="4" fill="#bcc2cc" />
+          <rect x="836" y="362" width="54" height="26" rx="8" fill="#5a6270" />
+          <rect x="842" y="368" width="42" height="10" rx="4" fill="#9fe0ff" />
+          <circle cx="863" cy="358" r="3" fill="#ff453a"><animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite" /></circle>
+
+          <!-- red plane parked at gate -->
+          <g transform="translate(330 394) rotate(90)">
+            <use href="#plane" fill="#000" opacity="0.15" transform="translate(3 -4)" />
+            <use href="#plane" fill="#ff453a" />
+          </g>
+
+          <!-- blue plane: land → taxi → board → pushback → taxi → take off -->
+          <g>
+            <animateMotion id="m1" begin="0s; m4.end+0.8s" dur="8s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.12 0.6 0.35 1"
+              path="M1120 282 L790 282 Q760 282 760 312 L760 352 Q760 372 740 372 L520 372 Q500 372 500 392 L500 394" />
+            <animateMotion id="m2" begin="m1.end+2.6s" dur="2.2s" fill="freeze" rotate="auto-reverse" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1"
+              path="M500 394 L500 392 Q500 372 520 372" />
+            <animateMotion id="m3" begin="m2.end+0.5s" dur="5s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.3 0 0.7 1"
+              path="M520 372 L160 372 Q140 372 140 352 L140 312 Q140 282 170 282" />
+            <animateMotion id="m4" begin="m3.end+0.8s" dur="3.6s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.55 0 0.95 0.6"
+              path="M170 282 L1180 282" />
+            <use href="#plane" fill="#000" opacity="0.16">
+              <animateTransform attributeName="transform" type="translate" begin="m1.begin" dur="8s" values="-18 -22;-3 -4;-3 -4" keyTimes="0;0.12;1" fill="freeze" />
+              <animateTransform attributeName="transform" type="translate" begin="m4.begin" dur="3.6s" values="3 4;3 4;20 26" keyTimes="0;0.55;1" fill="freeze" />
+            </use>
+            <g>
+              <animateTransform attributeName="transform" type="scale" begin="m1.begin" dur="8s" values="1.45;1;1" keyTimes="0;0.12;1" fill="freeze" />
+              <animateTransform attributeName="transform" type="scale" begin="m4.begin" dur="3.6s" values="1;1;1.5" keyTimes="0;0.55;1" fill="freeze" />
+              <use href="#plane" fill="#0a84ff" />
+            </g>
+          </g>
+
+          <!-- planes in holding -->
+          <g>
+            <animateMotion dur="20s" repeatCount="indefinite" rotate="auto" path="M526 130 A190 70 0 1 1 906 130 A190 70 0 1 1 526 130" />
+            <use href="#plane" fill="#000" opacity="0.12" transform="scale(0.85)" />
+          </g>
+          <g>
+            <animateMotion dur="20s" repeatCount="indefinite" rotate="auto" path="M510 110 A190 70 0 1 1 890 110 A190 70 0 1 1 510 110" />
+            <use href="#plane" fill="#ffcc00" transform="scale(0.85)" />
+          </g>
+          <g>
+            <animateMotion dur="20s" begin="-10s" repeatCount="indefinite" rotate="auto" path="M526 130 A190 70 0 1 1 906 130 A190 70 0 1 1 526 130" />
+            <use href="#plane" fill="#000" opacity="0.12" transform="scale(0.85)" />
+          </g>
+          <g>
+            <animateMotion dur="20s" begin="-10s" repeatCount="indefinite" rotate="auto" path="M510 110 A190 70 0 1 1 890 110 A190 70 0 1 1 510 110" />
+            <use href="#plane" fill="#bf5af2" transform="scale(0.85)" />
+          </g>
+
+          <!-- drifting clouds -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" from="-160 0" to="1160 0" dur="70s" begin="-48s" repeatCount="indefinite" />
+            <use href="#cloud" fill="#000" opacity="0.06" x="18" y="118" />
+            <use href="#cloud" fill="#ffffff" opacity="0.9" x="0" y="90" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" from="-160 0" to="1160 0" dur="90s" begin="-20s" repeatCount="indefinite" />
+            <use href="#cloud" fill="#000" opacity="0.05" x="18" y="228" transform="scale(0.7)" />
+            <use href="#cloud" fill="#ffffff" opacity="0.8" x="0" y="200" transform="scale(0.7)" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <p class="eyebrow">How it plays</p>
+      <h2>You are the control tower.</h2>
+      <p class="lead">Colored planes arrive in waves and circle the airport. Same-colored passengers wait at the gates. Your job: match them up and keep the tarmac moving.</p>
+      <div class="steps">
+        <div class="step" style="background:#fff;"><div class="n">1</div><h3>Pick a plane, pick a runway</h3><p>Tap a plane in the holding pattern and choose the runway it should land on.</p></div>
+        <div class="step" style="background:#fff;"><div class="n">2</div><h3>Steer it to the gate</h3><p>At every taxiway junction, the plane waits for your arrow. Guide it to the gate where its passengers are waiting.</p></div>
+        <div class="step" style="background:#fff;"><div class="n">3</div><h3>Board and take off</h3><p>Passengers board, the plane heads back to the runway head — and you clear it for takeoff.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Easy to learn. Tangled to master.</h2>
+      <div class="trio">
+        <div class="item"><div class="emoji">✈️</div><h3>Three plane sizes</h3><p>Small, medium and large aircraft with 5, 10 or 15 seats. Bigger planes taxi slower.</p></div>
+        <div class="item"><div class="emoji">🛫</div><h3>One or two runways, five airport types</h3><p>Every landing and takeoff has to be timed so nothing collides. Each airport layout comes in Easy, Medium and Hard versions, unlocking as you progress.</p></div>
+        <div class="item"><div class="emoji">👥</div><h3>Passenger waves</h3><p>Planes arrive in waves. Passengers board as long as there are seats — the rest wait for the next matching flight.</p></div>
+        <div class="item"><div class="emoji">❄️</div><h3>Weather &amp; closures</h3><p>Sun, rain and snow. Snowy runways close temporarily, forcing you to reroute.</p></div>
+        <div class="item"><div class="emoji">⛽</div><h3>Critical fuel</h3><p>In harder levels, some planes are running low — land them in time or lose a life.</p></div>
+        <div class="item"><div class="emoji">🧩</div><h3>300 levels</h3><p>A long campaign that keeps adding new twists as the airports get busier.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap tour">
+      <div>
+        <p class="eyebrow">World tour</p>
+        <h2>60 cities. One passport.</h2>
+        <p class="lead" style="max-width:520px;">The journey starts in Istanbul and travels across 60 cities around the world — through Athens, Rome, Barcelona, Lisbon and beyond — before coming home to Istanbul for the finale. Every city brings its own levels, its own seasonal weather and its own character — and a new stamp in your passport.</p>
+      </div>
+      <div class="stamps" aria-label="Passport stamps">
+        <div class="stamp" style="color:#ef4444;">Istanbul<small>Departure</small></div>
+        <div class="stamp" style="color:#2f7cf6;">Athens<small>City 2</small></div>
+        <div class="stamp" style="color:#c99a06;">Rome<small>City 3</small></div>
+        <div class="stamp" style="color:#16a34a;">Barcelona<small>City 4</small></div>
+        <div class="stamp" style="color:#f59e0b;">Lisbon<small>City 5</small></div>
+        <div class="stamp" style="color:#a855f7;">…and 55 more<small>Finale: Istanbul · Homecoming</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Now in development.</h2>
+        <p>The Android version comes first, iOS follows. Want to hear when it lands?</p>
+        <a class="btn-white" href="mailto:cicekoglumurat@gmail.com?subject=Tarmac%20Tangle">Get in touch</a>
+        <div class="platforms">
+          <div><span class="dot "></span>Android — Coming soon to Google Play</div>
+          <div><span class="dot grey"></span>iOS — Coming later</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="legal">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h2>Privacy.</h2>
+      <div class="legal-grid one">
+        <a class="legal-link" href="privacy.html"><strong>Tarmac Tangle — Privacy Policy</strong><span>Ads, purchases, data on your device · EN / TR</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Mububa Mobile Game Studio · Cicekoglu</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../index.html">← All games</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('ttScene').pauseAnimations();
+  </script>
+</body>
+</html>
