@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordaki — İngilizce kelime öğrenme | Cicekoglu</title>
+  <meta name="description" content="Wordaki: A1'den B2'ye İngilizce kelimeleri akıllı tekrar, kısa okumalar ve oyunlarla öğren." />
+  <link rel="icon" type="image/svg+xml" href="app/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --white: #ffffff; --black: #111111; --gray: #6b6b70; --light: #f5f5f7; --border: #d2d2d7; --blue: #007aff; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px; padding: 0 6%;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav a { color: var(--gray); text-decoration: none; font-size: 0.82rem; }
+    nav a:hover { color: var(--black); }
+    nav .logo { color: var(--black); font-size: 1rem; font-weight: 600; letter-spacing: -0.2px; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 6%; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+      padding-top: 72px; padding-bottom: 64px;
+    }
+    .eyebrow {
+      font-size: 0.78rem; font-weight: 500; color: var(--gray);
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 600; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 1.2rem; }
+    .sub { font-size: 1.05rem; font-weight: 300; color: var(--gray); line-height: 1.7; max-width: 460px; margin-bottom: 2rem; }
+
+    .start {
+      display: inline-block; padding: 0.85rem 2.4rem; border-radius: 980px;
+      background: var(--blue); color: var(--white);
+      font-size: 1rem; font-weight: 600; text-decoration: none; transition: background 0.15s;
+    }
+    .start:hover { background: #0064d2; }
+    a:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+    .note { font-size: 0.8rem; color: var(--gray); margin-top: 1rem; max-width: 420px; }
+
+    .visual {
+      position: relative; min-height: 300px; border-radius: 20px; background: var(--light);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .visual strong { font-size: 3rem; font-weight: 600; letter-spacing: -1.5px; color: var(--blue); }
+    .visual span {
+      position: absolute; padding: 4px 12px; border-radius: 20px; background: var(--white);
+      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600;
+      animation: flt 3.2s ease-in-out infinite;
+    }
+    @keyframes flt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .features { background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .item { background: var(--white); border-radius: 20px; padding: 1.5rem; }
+    .item div { font-size: 1.6rem; line-height: 1; margin-bottom: 0.9rem; }
+    .item h2 { font-size: 1rem; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 0.3rem; }
+    .item p { font-size: 0.85rem; font-weight: 300; color: var(--gray); }
+
+    footer { padding: 1.6rem 6%; font-size: 0.78rem; font-weight: 300; color: var(--gray); }
+
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 48px; padding-bottom: 48px; }
+      .visual { min-height: 200px; }
+    }
+    @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .visual span { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="../index.html">Cicekoglu</a>
+    <a href="../index.html#projects">← Tüm projeler</a>
+  </nav>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">İngilizce kelime öğrenme</p>
+        <h1>Wordaki</h1>
+        <p class="sub">A1'den B2'ye 2.988 İngilizce kelimeyi günde birkaç dakikayla öğren. Wordaki, unutmak üzere olduğun kelimeleri tam zamanında yeniden sorar.</p>
+        <a class="start" href="app/index.html">Başlat</a>
+        <p class="note">Test sürümü. Kayıt olmak gerekmez, ilerlemen bu tarayıcıda saklanır.</p>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <strong>Hello</strong>
+        <span style="top:14%;left:10%;color:#007aff;">merhaba</span>
+        <span style="top:18%;right:9%;color:#b36b00;animation-delay:0.9s;">word → kelime</span>
+        <span style="bottom:16%;left:14%;color:#1e7e3e;animation-delay:1.4s;">learn → öğrenmek</span>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="wrap grid">
+        <div class="item"><div aria-hidden="true">🧠</div><h2>Akıllı tekrar</h2><p>Bildiğin kelime seyrek, zorlandığın kelime sık gelir.</p></div>
+        <div class="item"><div aria-hidden="true">⏱️</div><h2>Pasaparola</h2><p>Her gün yeni sorularla süreli harf oyunu.</p></div>
+        <div class="item"><div aria-hidden="true">📖</div><h2>Kısa okumalar</h2><p>116 kısa metin. Kelimeye dokun, anlamını gör.</p></div>
+        <div class="item"><div aria-hidden="true">🎧</div><h2>Duy ve yaz</h2><p>Kelimeyi dinle, duyduğunu yaz.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 Cicekoglu</footer>
+
+</body>
+</html>
