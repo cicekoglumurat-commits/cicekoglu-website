@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/mububa", "destination": "/games/index.html", "permanent": false },
+    { "source": "/mububa/", "destination": "/games/index.html", "permanent": false },
+    { "source": "/mububa/:path*", "destination": "/games/:path*", "permanent": false }
+  ]
+}

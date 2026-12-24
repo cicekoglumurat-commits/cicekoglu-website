@@ -1,4 +1,4 @@
-/* Mububa — shared styles for mububa.html, tripebble.html, ceilstacks.html
+/* Cicekoglu Mobile Game Studio — shared styles for the games pages
    Matches the look of cicekoglu.com (white, Inter, soft grey sections, rounded cards). */
 
 *,
@@ -78,12 +78,6 @@ h2 { font-size: clamp(30px, 4vw, 40px); font-weight: 700; line-height: 1.1; }
 .dot.green { background: #22c55e; }
 .dot.grey { background: #a1a1aa; }
 
-.mububa-word span:nth-child(1) { color: #ef4444; }
-.mububa-word span:nth-child(2) { color: #f59e0b; }
-.mububa-word span:nth-child(3) { color: #22c55e; }
-.mububa-word span:nth-child(4) { color: #2f7cf6; }
-.mububa-word span:nth-child(5) { color: #8b5cf6; }
-.mububa-word span:nth-child(6) { color: #ec4899; }
 
 /* ---------- Game cards (same feel as the Projects cards) ---------- */
 .cards {
@@ -188,7 +182,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.
   .photos { grid-template-columns: 1fr; }
 }
 
-/* ---------- Legal block (on every Mububa page) ---------- */
+/* ---------- Legal block (on every games page) ---------- */
 .legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
 .legal-link {
   display: block; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
@@ -250,12 +244,9 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.
 .legal-grid.one { grid-template-columns: minmax(0, 420px); }
 @media (max-width: 960px) { .tour { grid-template-columns: 1fr; } }
 
-/* ---------- Playful letters (driven by assets/mububa-letters.js) ---------- */
-.mububa-word.intro { display: inline-block; white-space: nowrap; cursor: default; }
-.mububa-word.intro span { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
-.mububa-word.intro.js-wait span { opacity: 0; }
-.hero .studio-line.intro-sub { transition: opacity .6s ease, transform .6s ease; }
-.hero .studio-line.intro-sub.js-wait { opacity: 0; transform: translateY(8px); }
-@media (prefers-reduced-motion: reduce) {
-  .mububa-word.intro.js-wait span, .hero .studio-line.intro-sub.js-wait { opacity: 1; transform: none; }
-}
+/* ---------- Flower, father and son intro (drawn by assets/cicekoglu-intro.js) ---------- */
+.ci-stage { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; cursor: pointer; overflow: hidden; }
+.ci-stage text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+.ci-on .studio-line { transition: opacity .8s ease, transform .8s ease; }
+.ci-wait .studio-line { opacity: 0; transform: translateY(8px); }
+.ci-stage text { letter-spacing: 0; }
