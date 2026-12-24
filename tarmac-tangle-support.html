@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarmac Tangle — Support</title>
+  <meta name="description" content="Help and contact for the mobile game Tarmac Tangle by Cicekoglu Mobile Game Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --white: #ffffff; --black: #111111; --gray: #767676; --light: #f5f5f7; --border: #d2d2d7; --blue: #007aff; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--white); color: var(--black); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; height: 52px; background: rgba(255,255,255,0.88); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+    .logo { font-size: 1rem; font-weight: 600; color: var(--black); text-decoration: none; letter-spacing: -0.2px; }
+    .back { color: var(--gray); text-decoration: none; font-size: 0.82rem; transition: color 0.15s; }
+    .back:hover { color: var(--black); }
+
+    main { max-width: 760px; margin: 0 auto; padding: 110px 6% 80px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 1rem; }
+
+    .lang { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--light); margin-bottom: 2.2rem; }
+    .lang button { border: none; background: transparent; border-radius: 999px; padding: 6px 16px; font: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer; color: var(--gray); transition: background 0.15s, color 0.15s; }
+    .lang button.on { background: var(--black); color: var(--white); }
+
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+
+    article h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 0.8rem; }
+    article .note { margin-bottom: 0.4rem; }
+    article .meta { font-size: 0.85rem; color: var(--gray); padding-bottom: 1.8rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border); }
+    article h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.3px; margin: 2.4rem 0 0.6rem; }
+    article p, article li { font-size: 0.98rem; font-weight: 400; color: #333336; }
+    article ul { padding-left: 1.3rem; margin-top: 0.8rem; }
+    article li { margin: 0.45rem 0; }
+    article strong { font-weight: 600; color: var(--black); }
+    article a { color: var(--blue); text-decoration: none; }
+    article a:hover { text-decoration: underline; }
+    article .note { background: var(--light); border-radius: 16px; padding: 1.2rem 1.4rem; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 2rem 6%; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--gray); }
+    footer a { color: var(--gray); text-decoration: none; }
+    footer a:hover { color: var(--black); }
+    .foot-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Cicekoglu</a>
+    <a href="tarmac-tangle.html" class="back">← Tarmac Tangle</a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Tarmac Tangle</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="en" class="on">English</button>
+    <button type="button" data-set="tr">Türkçe</button>
+  </div>
+
+<article class="card show" data-lang="en" lang="en">
+  <h1>Support</h1>
+  <p class="meta">Tarmac Tangle · Cicekoglu Mobile Game Studio</p>
+
+  <p class="note"><strong>Need help? Write to us:</strong> <a href="mailto:cicekoglumurat@gmail.com?subject=Tarmac%20Tangle">cicekoglumurat@gmail.com</a><br>Please tell us your phone model, the level number and what happened. A screenshot helps a lot.</p>
+
+  <h2>I bought something but it did not arrive</h2>
+  <p>Check your internet connection, then close the game and open it again. If you bought “No ads” or the “Starter pack”, open the Shop and tap “Restore purchases”. If it is still missing, write to us.</p>
+
+  <h2>How do I restore my purchases on a new phone?</h2>
+  <p>Sign in with the same Apple account, open the Shop and tap “Restore purchases”. This brings back the ad-free status from “No ads” or the “Starter pack”. Gold cannot be restored, because it is stored only on your phone.</p>
+
+  <h2>How do I get a refund?</h2>
+  <p>Purchases on iPhone are handled by Apple. You can ask for a refund at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
+
+  <h2>I bought “No ads”. Why can I still see ads?</h2>
+  <p>“No ads” removes the ads between levels. The ads you choose to watch for a reward, such as an extra life, stay in the game and are always optional.</p>
+
+  <h2>How do lives work?</h2>
+  <p>You have up to 3 lives. A lost life comes back in 30 minutes. You can also get lives with gold or by watching an ad.</p>
+
+  <h2>Where is the daily level?</h2>
+  <p>The daily level opens after level 10. A new one arrives every day, and it costs no lives.</p>
+
+  <h2>Colors are hard to tell apart</h2>
+  <p>Open Settings and turn on “Color symbols”. The game adds a shape to each color.</p>
+
+  <h2>I deleted the game. Can I get my progress back?</h2>
+  <p>No. The game has no accounts, and your progress is stored only on your phone. Deleting the game deletes your progress and gold.</p>
+
+  <h2>What does “Support the developer” do?</h2>
+  <p>It is a completely optional way to say thank you. It unlocks nothing in the game.</p>
+
+  <h2>Privacy</h2>
+  <p>Read our <a href="tarmac-tangle-privacy.html">privacy policy</a>.</p>
+</article>
+
+<article class="card" data-lang="tr" lang="tr">
+  <h1>Destek</h1>
+  <p class="meta">Tarmac Tangle · Cicekoglu Mobile Game Studio</p>
+
+  <p class="note"><strong>Yardım mı lazım? Bize yaz:</strong> <a href="mailto:cicekoglumurat@gmail.com?subject=Tarmac%20Tangle">cicekoglumurat@gmail.com</a><br>Telefonunun modelini, bölüm numarasını ve ne olduğunu yazman yeterli. Ekran görüntüsü de çok yardımcı olur.</p>
+
+  <h2>Satın aldım ama gelmedi</h2>
+  <p>İnternet bağlantını kontrol et, sonra oyunu kapatıp yeniden aç. “Reklamsız” ya da “Başlangıç paketi” aldıysan Mağaza'da “Satın alımları geri yükle”ye dokun. Hâlâ gelmediyse bize yaz.</p>
+
+  <h2>Yeni telefonda satın aldıklarımı nasıl geri yüklerim?</h2>
+  <p>Aynı Apple hesabıyla giriş yap, Mağaza'yı aç ve “Satın alımları geri yükle”ye dokun. “Reklamsız” ya da “Başlangıç paketi” ile gelen reklamsız oyun geri gelir. Altın geri yüklenemez, çünkü yalnızca telefonunda saklanır.</p>
+
+  <h2>Nasıl iade alırım?</h2>
+  <p>iPhone'daki satın alımları Apple yürütür. İadeyi <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a> adresinden isteyebilirsin.</p>
+
+  <h2>“Reklamsız” aldım, neden hâlâ reklam görüyorum?</h2>
+  <p>“Reklamsız”, bölümler arasındaki reklamları kaldırır. Ek can gibi bir ödül için kendi isteğinle izlediğin reklamlar oyunda kalır ve her zaman isteğe bağlıdır.</p>
+
+  <h2>Canlar nasıl çalışıyor?</h2>
+  <p>En fazla 3 canın olur. Giden can 30 dakikada geri gelir. Altınla ya da reklam izleyerek de can alabilirsin.</p>
+
+  <h2>Günün bölümü nerede?</h2>
+  <p>Günün bölümü 10. bölümden sonra açılır. Her gün yenisi gelir ve can götürmez.</p>
+
+  <h2>Renkleri ayırt etmekte zorlanıyorum</h2>
+  <p>Ayarlar'da “Renk simgeleri”ni aç. Oyun her renge bir şekil ekler.</p>
+
+  <h2>Oyunu sildim, ilerlemem geri gelir mi?</h2>
+  <p>Hayır. Oyunda hesap yoktur, ilerlemen yalnızca telefonunda saklanır. Oyunu silersen ilerlemen ve altının da silinir.</p>
+
+  <h2>“Geliştiriciye destek ol” ne işe yarıyor?</h2>
+  <p>Teşekkür etmek isteyenler için, tamamen isteğe bağlıdır. Oyunda bir şey kazandırmaz.</p>
+
+  <h2>Gizlilik</h2>
+  <p><a href="tarmac-tangle-privacy.html?lang=tr">Gizlilik politikamızı</a> okuyabilirsin.</p>
+</article>
+  </main>
+
+  <footer>
+    <p>© 2026 Cicekoglu Mobile Game Studio</p>
+    <div class="foot-links">
+      <a href="tarmac-tangle.html">Tarmac Tangle</a>
+      <a href="index.html#projects">← All projects</a>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang button');
+    function set(lang) {
+      document.querySelectorAll('[data-lang]').forEach(function (el) { el.classList.toggle('show', el.getAttribute('data-lang') === lang); });
+      buttons.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set') === lang); });
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-set')); }); });
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = (navigator.language || '').toLowerCase();
+    set(q === 'tr' || q === 'en' ? q : (nav.indexOf('tr') === 0 ? 'tr' : 'en'));
+  })();
+</script>
+</body>
+</html>
