@@ -69,6 +69,7 @@
     .features { background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .item { background: var(--white); border-radius: 20px; padding: 1.5rem; }
+    .item.wide { grid-column: 1 / -1; }
     .item div { font-size: 1.6rem; line-height: 1; margin-bottom: 0.9rem; }
     .item h2 { font-size: 1rem; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 0.3rem; }
     .item p { font-size: 0.85rem; font-weight: 300; color: var(--gray); }
@@ -98,7 +99,7 @@
         <h1>Wordaki</h1>
         <p class="sub">A1'den B2'ye 2.988 İngilizce kelimeyi günde birkaç dakikayla öğren. Wordaki, unutmak üzere olduğun kelimeleri tam zamanında yeniden sorar.</p>
         <a class="start" href="app/index.html">Başlat</a>
-        <p class="note">Test sürümü. Kayıt olmak gerekmez, ilerlemen bu tarayıcıda saklanır.</p>
+        <p class="note">Test sürümü. Şimdilik A1 seviyesi açık, diğerleri yakında. Kayıt olmak gerekmez, ilerlemen bu tarayıcıda saklanır.</p>
       </div>
       <div class="visual" aria-hidden="true">
         <strong>Hello</strong>
@@ -110,6 +111,7 @@
 
     <div class="features">
       <div class="wrap grid">
+        <div class="item wide"><div aria-hidden="true">🕵️</div><h2>Kelime Dedektifi</h2><p>İngilizce ipuçlarını oku, şüphelileri ele, suçluyu bul. 24 kısa vaka.</p></div>
         <div class="item"><div aria-hidden="true">🧠</div><h2>Akıllı tekrar</h2><p>Bildiğin kelime seyrek, zorlandığın kelime sık gelir.</p></div>
         <div class="item"><div aria-hidden="true">⏱️</div><h2>Pasaparola</h2><p>Her gün yeni sorularla süreli harf oyunu.</p></div>
         <div class="item"><div aria-hidden="true">📖</div><h2>Kısa okumalar</h2><p>116 kısa metin. Kelimeye dokun, anlamını gör.</p></div>
