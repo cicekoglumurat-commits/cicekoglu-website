@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceilstack — Cicekoglu Mobile Game Studio</title>
+  <meta name="description" content="Ceilstack — Launch up. Stack the ceiling. An endless block puzzle turned upside down, by Cicekoglu Mobile Game Studio.">
+  <link rel="stylesheet" href="../assets/studio.css">
+  <style>
+    .cs-title { color: #262b74; }
+    .cs-icon { width: 128px; height: 128px; border-radius: 29px; margin: 0 auto 26px; box-shadow: 0 18px 40px rgba(28,32,92,.32); }
+    .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+    .mode { border-radius: 18px; padding: 24px; color: #fff; background: linear-gradient(#2a2f80, #15173f); border-top: 6px solid var(--c); }
+    .mode h3 { font-size: 19px; font-weight: 600; }
+    .mode p { font-size: 14px; margin: 8px 0 0; line-height: 1.6; color: #d5d8f5; }
+    .steps.five { grid-template-columns: repeat(6, 1fr); }
+    .steps.five .step { grid-column: span 2; }
+    .steps.five .step:nth-child(n+4) { grid-column: span 3; }
+    .bonuses { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .bonus { border-radius: 12px; padding: 9px 15px; font-size: 13px; font-weight: 600; color: #15173f; }
+    @media (max-width: 960px) {
+      .modes { grid-template-columns: 1fr 1fr; }
+      .steps.five { grid-template-columns: 1fr; }
+      .steps.five .step, .steps.five .step:nth-child(n+4) { grid-column: auto; }
+    }
+    @media (max-width: 480px) { .modes { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">Cicekoglu <span class="studio">Mobile Game Studio</span></a>
+      <a class="nav-back" href="../index.html">← All games</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <img class="cs-icon" src="../assets/ceilstack/icon.png" alt="Ceilstack app icon" width="512" height="512">
+      <p class="eyebrow">Cicekoglu Mobile Game Studio · Third title</p>
+      <h1 class="cs-title">Ceilstack</h1>
+      <p class="sub"><strong style="font-weight:600;color:var(--ink);">Launch up. Stack the ceiling.</strong><br>The classic falling-block puzzle, flipped upside down. Instead of dropping pieces, you launch them upward and build from the ceiling down.</p>
+      <div class="pills">
+        <span class="pill"><span class="dot grey"></span>Coming Soon</span>
+        <span class="pill">👨‍👩‍👧 All ages</span>
+        <span class="pill">🚫 No ads or trackers</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2>Just one more run.</h2>
+      <p class="lead" style="max-width:640px;">Fill rows to clear them, chain your launches and keep the stack away from the tray. There are no levels to finish, just one more run and a higher score to chase.</p>
+      <div class="steps five">
+        <div class="step" style="background:#fff;">
+          <div class="n">1</div>
+          <h3>Move</h3>
+          <p>Swipe left or right to position the piece.</p>
+        </div>
+        <div class="step" style="background:#fff;">
+          <div class="n">2</div>
+          <h3>Rotate</h3>
+          <p>Tap the screen to turn it.</p>
+        </div>
+        <div class="step" style="background:#fff;">
+          <div class="n">3</div>
+          <h3>Launch</h3>
+          <p>Swipe up, and the piece sticks to the ceiling or the blocks above.</p>
+        </div>
+        <div class="step" style="background:#fff;">
+          <div class="n">4</div>
+          <h3>Clear rows</h3>
+          <p>Fill a whole row to clear it, and the blocks below move up.</p>
+        </div>
+        <div class="step" style="background:#fff;">
+          <div class="n">5</div>
+          <h3>Stay clear of the tray</h3>
+          <p>If the stack reaches it, the game is over.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Game modes</p>
+      <h2>Four ways to play.</h2>
+      <div class="modes">
+        <div class="mode" style="--c:#4fc3f7;"><h3>Chill</h3><p>No timer and no new rows.</p></div>
+        <div class="mode" style="--c:#5c7cfa;"><h3>Normal</h3><p>New rows push down from the ceiling over time.</p></div>
+        <div class="mode" style="--c:#ff6b8a;"><h3>Beast</h3><p>Rows push down fast, for double points.</p></div>
+        <div class="mode" style="--c:#ffd15c;"><h3>Cascade</h3><p>After a clear, blocks slide up into the empty cells.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Small pieces. Big scores.</h2>
+      <div class="grid6">
+        <div class="item"><div class="emoji">🪙</div><h3>Golden pieces</h3><p>Some pieces are golden, and they earn you coins.</p></div>
+        <div class="item"><div class="emoji">🃏</div><h3>Five jokers</h3><p>Undo, Slow Time, Swap Block, Clear Row and Single Block.</p></div>
+        <div class="item"><div class="emoji">🏅</div><h3>13 achievements</h3><p>Goals to chase between high scores.</p></div>
+        <div class="item"><div class="emoji">🏆</div><h3>Four leaderboards</h3><p>A separate Game Center leaderboard for each mode.</p></div>
+        <div class="item"><div class="emoji">🎨</div><h3>iCloud save and colorblind option</h3><p>Your progress is saved in iCloud, and a colorblind-friendly option is built in.</p></div>
+        <div class="item"><div class="emoji">🌍</div><h3>6 languages</h3><p>Play in the language you like.</p></div>
+      </div>
+      <div class="bonuses" aria-label="Jokers">
+        <span class="bonus" style="background:#8fa4ff;">Undo</span>
+        <span class="bonus" style="background:#4fc3f7;">Slow Time</span>
+        <span class="bonus" style="background:#b88ce6;">Swap Block</span>
+        <span class="bonus" style="background:#ff8fa6;">Clear Row</span>
+        <span class="bonus" style="background:#ffd15c;">Single Block</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Coming soon.</h2>
+        <p>Tell us you're curious and we'll let you know when Ceilstack is ready.</p>
+        <a class="btn-white" href="mailto:cicekoglumurat@gmail.com?subject=Ceilstack">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="legal">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h2>Privacy.</h2>
+      <div class="legal-grid one">
+        <div class="legal-link muted"><strong>Ceilstack — Privacy Policy</strong><span>Will be published here before release · all ages, no ads or trackers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Cicekoglu Mobile Game Studio</span>
+      <div class="footer-links">
+        <a href="../index.html">← All games</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/games/ceilstacks", "destination": "/games/ceilstack/index.html", "permanent": false },
+    { "source": "/games/ceilstacks/(.*)", "destination": "/games/ceilstack/$1", "permanent": false },
     { "source": "/mububa", "destination": "/games/index.html", "permanent": false },
     { "source": "/mububa/", "destination": "/games/index.html", "permanent": false },
     { "source": "/mububa/(.*)", "destination": "/games/$1", "permanent": false }

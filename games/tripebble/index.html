@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tripebble — Cicekoglu Mobile Game Studio</title>
-  <meta name="description" content="Tripebble — Stack three. Clear the board. A calm, clever pebble puzzle by Cicekoglu Mobile Game Studio.">
+  <meta name="description" content="Tripebble — Match three. Clear the board. A calm but clever pebble puzzle inspired by mancala, by Cicekoglu Mobile Game Studio.">
   <link rel="stylesheet" href="../assets/studio.css">
   <style>
     .tp-title span:first-child { color: var(--tp-yellow); }
     .tp-title span:last-child { color: var(--tp-teal); }
     .tp-icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 26px; box-shadow: 0 14px 30px rgba(14,90,97,.25); }
+    .steps.two { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 960px) { .steps.two { grid-template-columns: 1fr; } }
     .bonuses { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .bonus { border-radius: 12px; padding: 9px 15px; font-size: 13px; font-weight: 600; color: #fff; }
   </style>
@@ -29,7 +31,7 @@
       <img class="tp-icon" src="../assets/tripebble/icon.png" alt="Tripebble app icon">
       <p class="eyebrow">Cicekoglu Mobile Game Studio · Second title</p>
       <h1 class="tp-title"><span>Tri</span><span>pebble</span></h1>
-      <p class="sub">Stack three. Clear the board. A calm, clever pebble puzzle — move the pebbles around the board until every color sits together.</p>
+      <p class="sub"><strong style="font-weight:600;color:var(--ink);">Match three. Clear the board.</strong><br>A calm but clever pebble puzzle inspired by mancala, one of the world's oldest game families.</p>
       <div class="pills">
         <span class="pill"><span class="dot"></span>In Development</span>
         <span class="pill">👨‍👩‍👧 All ages</span>
@@ -37,7 +39,7 @@
         <span class="pill">🔓 No account needed</span>
       </div>
       <div class="frame">
-        <img src="../assets/tripebble/feature.jpg" alt="Tripebble — Stack three. Clear the board." width="1024" height="500">
+        <img src="../assets/tripebble/feature.jpg" alt="Tripebble — Match three. Clear the board." width="1024" height="500">
       </div>
     </div>
   </header>
@@ -45,24 +47,29 @@
   <!-- How it plays -->
   <section class="section-soft">
     <div class="wrap">
-      <p class="eyebrow">How it plays</p>
-      <h2>Three of a kind, one pit.</h2>
-      <p class="lead">Colored pebbles are scattered across the pits of a round board. Your goal: get all three pebbles of each color to sit together — within the move limit.</p>
-      <div class="steps">
+      <p class="eyebrow">How to play</p>
+      <h2>Every move changes what comes next.</h2>
+      <p class="lead" style="max-width:640px;">Every tap sends pebbles traveling around a carved wooden board. Plan ahead, bring three of a color together and clear the board. It starts gently, then builds to puzzles that often have a single solution.</p>
+      <div class="steps two">
         <div class="step" style="background:#fff;">
           <div class="n">1</div>
           <h3>Tap a pit</h3>
-          <p>Pick up the pebbles in a pit and send them around the board.</p>
+          <p>Its pebbles travel clockwise, one into each next pit, with the bottom pebble going first.</p>
         </div>
         <div class="step" style="background:#fff;">
           <div class="n">2</div>
-          <h3>Stack three</h3>
-          <p>When all three pebbles of a color land in the same pit, they clear.</p>
+          <h3>Match three</h3>
+          <p>Three pebbles of the same color on top of a pit disappear. A different color in between blocks the match.</p>
         </div>
         <div class="step" style="background:#fff;">
           <div class="n">3</div>
           <h3>Clear the board</h3>
-          <p>Finish before you run out of moves and time — fewer moves, more stars.</p>
+          <p>Remove every pebble before you run out of moves or time.</p>
+        </div>
+        <div class="step" style="background:#fff;">
+          <div class="n">4</div>
+          <h3>Watch for locks</h3>
+          <p>From level 16, locked pebbles never leave their pit, but you can still match them.</p>
         </div>
       </div>
     </div>
@@ -85,17 +92,17 @@
       <p class="eyebrow">Features</p>
       <h2>Calm on the surface. Clever underneath.</h2>
       <div class="grid6">
-        <div class="item"><div class="emoji">🔒</div><h3>New twists as you play</h3><p>Locked pebbles, tricky boards and pairs waiting for their third.</p></div>
-        <div class="item"><div class="emoji">⭐</div><h3>Earn stars and gold</h3><p>Fewer moves mean more stars. Spend your gold on boards and bonuses.</p></div>
-        <div class="item"><div class="emoji">🧩</div><h3>Hand-crafted levels</h3><p>Every level is designed by hand, from easy to very hard.</p></div>
-        <div class="item"><div class="emoji">🪵</div><h3>Beautiful boards</h3><p>Collect walnut, maple, marble, slate, Iznik tile, gold and more.</p></div>
-        <div class="item"><div class="emoji">🎁</div><h3>Daily rewards</h3><p>Come back every day for bigger rewards — keep your streak going.</p></div>
-        <div class="item"><div class="emoji">🏆</div><h3>Achievements</h3><p>Goals that reward you with gold, from your first step to flawless runs.</p></div>
+        <div class="item"><div class="emoji">🧩</div><h3>50 handcrafted levels</h3><p>From easy to very hard.</p></div>
+        <div class="item"><div class="emoji">🌿</div><h3>A gentle start</h3><p>No timer in the first five levels.</p></div>
+        <div class="item"><div class="emoji">🃏</div><h3>Four jokers</h3><p>Undo, Hint, Reverse and Move Pebble.</p></div>
+        <div class="item"><div class="emoji">🎁</div><h3>Daily rewards and achievements</h3><p>A reward every day, and 21 achievements to unlock.</p></div>
+        <div class="item"><div class="emoji">🏆</div><h3>Game Center and iCloud</h3><p>A Game Center leaderboard, and your progress saved in iCloud.</p></div>
+        <div class="item"><div class="emoji">🌍</div><h3>6 languages</h3><p>Play in the language you like.</p></div>
       </div>
-      <div class="bonuses" aria-label="In-game bonuses">
+      <div class="bonuses" aria-label="Jokers">
         <span class="bonus" style="background:#4a90e2;">↶ Undo</span>
         <span class="bonus" style="background:#e9b820;">💡 Hint</span>
-        <span class="bonus" style="background:#9b6ad6;">Move pebble</span>
+        <span class="bonus" style="background:#9b6ad6;">Move Pebble</span>
         <span class="bonus" style="background:#3fb26b;">⟳ Reverse</span>
       </div>
     </div>
